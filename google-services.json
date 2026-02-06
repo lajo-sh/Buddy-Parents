@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "609077998670",
+    "project_id": "buddy-by-lajo-sh",
+    "storage_bucket": "buddy-by-lajo-sh.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609077998670:android:480b8a3791e871027d3f1f",
+        "android_client_info": {
+          "package_name": "sh.lajo.buddy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD63stQ2nTufAHFhG1HUrzmzY42oljmCMc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:609077998670:android:88f2647e10f2f3517d3f1f",
+        "android_client_info": {
+          "package_name": "sh.lajo.buddyforparents"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD63stQ2nTufAHFhG1HUrzmzY42oljmCMc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
