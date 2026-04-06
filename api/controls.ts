@@ -1,5 +1,5 @@
 import { apiClient } from "./client";
-import { ControlsData, SafetyControl } from "./types";
+import { ControlsData, SafetyControl, SafetyControlValue } from "./types";
 
 export async function getControlsData(): Promise<ControlsData> {
   const deviceId = apiClient.getSelectedDeviceId();
@@ -30,7 +30,7 @@ export async function getControlsData(): Promise<ControlsData> {
 
 export async function updateSafetyControl(
   key: string,
-  value: boolean
+  value: SafetyControlValue,
 ): Promise<void> {
   const deviceId = apiClient.getSelectedDeviceId();
 
@@ -96,6 +96,12 @@ function getDefaultControls(): SafetyControl[] {
       title: "New contact added notifications",
       description: "Notify when a new contact is added.",
       defaultValue: true,
+    },
+    {
+      key: "gallery_scanning_mode",
+      title: "Gallery scanning",
+      description: "Scan gallery for inappropriate images",
+      defaultValue: "none",
     },
   ];
 }

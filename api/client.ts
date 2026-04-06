@@ -136,8 +136,44 @@ class ApiClient {
     return result;
   }
 
+  async signInWithGoogle(
+    idToken: string,
+  ): Promise<{ success: boolean; token?: string; reason?: string }> {
+    const result = await this.post<{
+      success: boolean;
+      token: string;
+      reason: string;
+    }>("/signin/google", {
+      idToken,
+    });
+
+    if (result.success && result.token) {
+      await this.setToken(result.token);
+    }
+
+    return result;
+  }
+
   async signOut() {
     await this.clearToken();
+  }
+
+  async requestPasswordReset(
+    email: string,
+  ): Promise<{ success: boolean; reason: string }> {
+    return this.post<{ success: boolean; reason: string }>("/resetpassword", {
+      email,
+    });
+  }
+
+  async confirmPasswordReset(
+    token: string,
+    password: string,
+  ): Promise<{ success: boolean; reason: string }> {
+    return this.post<{ success: boolean; reason: string }>("/resetpassword", {
+      token,
+      password,
+    });
   }
 }
 

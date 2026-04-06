@@ -1,9 +1,9 @@
 import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
+    createContext,
+    ReactNode,
+    useContext,
+    useEffect,
+    useState,
 } from "react";
 import { apiClient } from "../api/client";
 
@@ -16,6 +16,9 @@ type AuthContextType = AuthState & {
   signIn: (
     email: string,
     password: string,
+  ) => Promise<{ success: boolean; reason?: string }>;
+  signInWithGoogle: (
+    idToken: string,
   ) => Promise<{ success: boolean; reason?: string }>;
   signUp: (
     email: string,
@@ -60,13 +63,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { success: result.success, reason: result.reason };
   };
 
+  const signInWithGoogle = async (idToken: string) => {
+    const result = await apiClient.signInWithGoogle(idToken);
+    if (result.success) {
+      setState({ isLoading: false, isAuthenticated: true });
+    }
+    return { success: result.success, reason: result.reason };
+  };
+
   const signOut = async () => {
     await apiClient.signOut();
     setState({ isLoading: false, isAuthenticated: false });
   };
 
   return (
-    <AuthContext.Provider value={{ ...state, signIn, signUp, signOut }}>
+    <AuthContext.Provider
+      value={{ ...state, signIn, signInWithGoogle, signUp, signOut }}
+    >
       {children}
     </AuthContext.Provider>
   );

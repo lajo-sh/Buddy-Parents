@@ -41,11 +41,13 @@ export type Device = {
   lastCheck: string;
 };
 
+export type SafetyControlValue = boolean | string;
+
 export type SafetyControl = {
   key: string;
   title: string;
   description: string;
-  defaultValue: boolean;
+  defaultValue: SafetyControlValue;
 };
 
 export type ControlsData = {
